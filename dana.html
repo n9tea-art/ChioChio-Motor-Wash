@@ -160,20 +160,32 @@ let dataSiap = false;
 
 function formatRupiah(n){ return 'Rp ' + Number(n||0).toLocaleString('id-ID'); }
 
-function formatTanggalSingkat(tglStr){
-  // Input: "dd/MM/yyyy" dari Apps Script
-  const bulanSingkat = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
-  const parts = String(tglStr).split('/');
-  if(parts.length !== 3) return tglStr;
-  const tgl = parseInt(parts[0],10), bln = parseInt(parts[1],10)-1, thn = parts[2];
-  return tgl + ' ' + (bulanSingkat[bln]||'') + ' ' + thn;
+const BULAN_SINGKAT = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+
+function ambilKomponenTanggal(tglRaw){
+  // Sheet kadang mengembalikan "dd/MM/yyyy" (string), kadang ISO Date
+  // ("2026-12-11T16:00:00.000Z") karena kolom otomatis dikenali sebagai tipe Date.
+  const str = String(tglRaw);
+  if(str.includes('/')){
+    const p = str.split('/');
+    if(p.length === 3) return { tgl: parseInt(p[0],10), bln: parseInt(p[1],10)-1, thn: parseInt(p[2],10) };
+  }
+  const d = new Date(tglRaw);
+  if(!isNaN(d.getTime())) return { tgl: d.getUTCDate(), bln: d.getUTCMonth(), thn: d.getUTCFullYear() };
+  return null;
 }
 
-function parseTglUrut(tglStr){
-  // untuk sorting terbaru dulu: "dd/MM/yyyy" -> angka yyyyMMdd
-  const parts = String(tglStr).split('/');
-  if(parts.length !== 3) return 0;
-  return Number(parts[2]) * 10000 + Number(parts[1]) * 100 + Number(parts[0]);
+function formatTanggalSingkat(tglRaw){
+  const k = ambilKomponenTanggal(tglRaw);
+  if(!k) return String(tglRaw);
+  return k.tgl + ' ' + (BULAN_SINGKAT[k.bln]||'') + ' ' + k.thn;
+}
+
+function parseTglUrut(tglRaw){
+  // untuk sorting terbaru dulu -> angka yyyyMMdd
+  const k = ambilKomponenTanggal(tglRaw);
+  if(!k) return 0;
+  return k.thn * 10000 + (k.bln+1) * 100 + k.tgl;
 }
 
 function normalisasiBaris(row, jenisPositif){
