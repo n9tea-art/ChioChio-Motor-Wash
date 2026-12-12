@@ -28,7 +28,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .topbar h1{font-size:17px;margin:0 0 2px;color:var(--navy);font-weight:800;font-family:Manrope,sans-serif;}
 .topbar p{margin:0;font-size:12px;color:var(--muted);}
 
-.page{padding:14px 16px 110px;flex:1;}
+.page{padding:14px 16px 175px;flex:1;}
 
 .tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:4px;margin-bottom:14px;}
 .tab{flex:1;text-align:center;padding:8px 6px;font-size:13px;font-weight:700;border-radius:9px;color:var(--muted);cursor:pointer;}
@@ -47,13 +47,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .list-row .l-sub{font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px;}
 .list-row .l-val{font-size:11.5px;font-weight:700;}
 .seemore{text-align:center;padding:11px;font-size:12px;font-weight:700;color:var(--navy);cursor:pointer;border-top:1px solid var(--border);}
+.empty-state{text-align:center;padding:28px 14px;color:var(--muted);font-size:12.5px;font-weight:600;}
 
 .drill{position:fixed;inset:0;background:var(--bg);z-index:30;display:none;max-width:430px;margin:0 auto;overflow-y:auto;}
 .drill.open{display:block;}
 .drill-head{display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 14px;background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;}
 .drill-head button{background:none;border:none;color:var(--navy);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;}
 .drill-head h2{font-size:15px;margin:0;color:var(--navy);font-weight:800;font-family:Manrope,sans-serif;}
-.drill-body{padding:16px;}
+.drill-body{padding:16px 16px 110px;}
 
 .fab{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(108px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;background:var(--orange);color:#fff;border:none;font-size:26px;box-shadow:0 6px 16px rgba(245,139,31,.4);z-index:15;display:flex;align-items:center;justify-content:center;cursor:pointer;}
 
@@ -71,6 +72,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .choice.sel{border-color:var(--navy);background:#EAF1F8;color:var(--navy);}
 .btn-submit{width:100%;background:var(--orange);color:#fff;border:none;padding:13px;border-radius:12px;font-size:14.5px;font-weight:700;margin-top:6px;cursor:pointer;}
 .btn-submit:active{background:var(--orange-d);}
+.btn-submit:disabled{opacity:.6;cursor:not-allowed;}
 
 /* ===== Bottom nav (acuan sama persis dengan Dashboard Navy+Oranye) ===== */
 .bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);align-items:center;position:fixed;z-index:30;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:16px;right:16px;max-width:398px;margin:0 auto;height:80px;background:#FFFFFF;border:1px solid var(--border);border-radius:30px;box-shadow:0 12px 28px rgba(10,65,116,.12);}
@@ -98,11 +100,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
     <div class="saldo-card">
       <div class="lbl" id="saldoLabel">Saldo Dana Simpanan</div>
-      <div class="val" id="saldoVal">Rp 3.250.000</div>
+      <div class="val" id="saldoVal">Memuat...</div>
     </div>
 
     <div class="section-title">Riwayat</div>
-    <div class="list-card" id="danaList"></div>
+    <div class="list-card" id="danaList"><div class="empty-state">Memuat data...</div></div>
     <footer style="text-align:center;padding:16px 2px 10px;color:var(--muted);font-size:12.5px;font-weight:600;letter-spacing:.2px;line-height:1.6;">ChioChio Motor Wash &middot; Admin Panel v1.0<br>Data tersinkron otomatis ke Google Sheet</footer>
   </div>
 
@@ -146,26 +148,97 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </nav>
 
 <script>
-const danaSimpanan=[{label:"Setor dari pendapatan",tgl:"28 Okt 2026",nilai:"+Rp 500.000"},{label:"Servis kompresor",tgl:"20 Okt 2026",nilai:"-Rp 350.000"},{label:"Setor dari pendapatan",tgl:"15 Okt 2026",nilai:"+Rp 500.000"},{label:"Setor dari pendapatan",tgl:"8 Okt 2026",nilai:"+Rp 500.000"},{label:"Beli spare part",tgl:"3 Okt 2026",nilai:"-Rp 180.000"},{label:"Setor dari pendapatan",tgl:"28 Sep 2026",nilai:"+Rp 500.000"},{label:"Setor dari pendapatan",tgl:"21 Sep 2026",nilai:"+Rp 500.000"},{label:"Ganti oli kompresor",tgl:"14 Sep 2026",nilai:"-Rp 220.000"},{label:"Setor dari pendapatan",tgl:"7 Sep 2026",nilai:"+Rp 500.000"},{label:"Setor dari pendapatan",tgl:"31 Agu 2026",nilai:"+Rp 500.000"},{label:"Beli selang air",tgl:"24 Agu 2026",nilai:"-Rp 150.000"},{label:"Setor dari pendapatan",tgl:"17 Agu 2026",nilai:"+Rp 500.000"},{label:"Setor dari pendapatan",tgl:"10 Agu 2026",nilai:"+Rp 500.000"},{label:"Servis alat vacuum",tgl:"3 Agu 2026",nilai:"-Rp 275.000"}];
-const danaBahan=[{label:"Beli sabun cuci",tgl:"27 Okt 2026",nilai:"-Rp 420.000"},{label:"Setor alokasi bulanan",tgl:"1 Okt 2026",nilai:"+Rp 1.500.000"},{label:"Beli kit body",tgl:"24 Sep 2026",nilai:"-Rp 280.000"},{label:"Beli kit ban",tgl:"18 Sep 2026",nilai:"-Rp 210.000"},{label:"Setor alokasi bulanan",tgl:"1 Sep 2026",nilai:"+Rp 1.500.000"},{label:"Beli obat cuci",tgl:"22 Agu 2026",nilai:"-Rp 350.000"},{label:"Beli sampo motor",tgl:"15 Agu 2026",nilai:"-Rp 300.000"},{label:"Setor alokasi bulanan",tgl:"1 Agu 2026",nilai:"+Rp 1.500.000"},{label:"Beli kit body",tgl:"25 Jul 2026",nilai:"-Rp 280.000"},{label:"Beli obat cuci",tgl:"18 Jul 2026",nilai:"-Rp 350.000"},{label:"Setor alokasi bulanan",tgl:"1 Jul 2026",nilai:"+Rp 1.500.000"}];
+// ====================================================================
+// Sambungan ke Apps Script — Dana Simpanan & Dana Pembelian Bahan
+// ====================================================================
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw17AsxQ9s-eLLq4wrcyBIXmipMc0Ak0jSbIpF6NSrN5VVg-0aWlZGqDID9VILfxMFszQ/exec';
 
-let danaTab='simpanan';
-function rowHtml(d){ return `<div class="list-row"><div><div class="l-main">${d.label}</div><div class="l-sub">${d.tgl}</div></div><div class="l-val" style="color:${d.nilai[0]==='+'?'var(--green)':'var(--red)'}">${d.nilai}</div></div>`; }
+let danaSimpanan = [];
+let danaBahan = [];
+let danaTab = 'simpanan';
+let dataSiap = false;
+
+function formatRupiah(n){ return 'Rp ' + Number(n||0).toLocaleString('id-ID'); }
+
+function formatTanggalSingkat(tglStr){
+  // Input: "dd/MM/yyyy" dari Apps Script
+  const bulanSingkat = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  const parts = String(tglStr).split('/');
+  if(parts.length !== 3) return tglStr;
+  const tgl = parseInt(parts[0],10), bln = parseInt(parts[1],10)-1, thn = parts[2];
+  return tgl + ' ' + (bulanSingkat[bln]||'') + ' ' + thn;
+}
+
+function parseTglUrut(tglStr){
+  // untuk sorting terbaru dulu: "dd/MM/yyyy" -> angka yyyyMMdd
+  const parts = String(tglStr).split('/');
+  if(parts.length !== 3) return 0;
+  return Number(parts[2]) * 10000 + Number(parts[1]) * 100 + Number(parts[0]);
+}
+
+function normalisasiBaris(row, jenisPositif){
+  const jenis = row['Jenis Transaksi'] || '';
+  const jumlah = Number(row['Jumlah']) || 0;
+  const positif = jenis.toLowerCase() === jenisPositif.toLowerCase();
+  return {
+    id: row['ID Dana Simpanan'] || row['ID Dana Pembelian Bahan'] || '',
+    tglAsli: row['Tanggal'] || '',
+    tgl: formatTanggalSingkat(row['Tanggal']),
+    jenis: jenis,
+    jumlah: jumlah,
+    positif: positif,
+    label: row['Keterangan'] && row['Keterangan'].trim() !== '' ? row['Keterangan'] : jenis,
+    nilai: (positif ? '+' : '-') + formatRupiah(jumlah)
+  };
+}
+
+function hitungSaldo(list){
+  return list.reduce((total, d) => total + (d.positif ? d.jumlah : -d.jumlah), 0);
+}
+
+function muatDataDana(){
+  dataSiap = false;
+  document.getElementById('danaList').innerHTML = '<div class="empty-state">Memuat data...</div>';
+  document.getElementById('saldoVal').textContent = 'Memuat...';
+
+  return Promise.all([
+    fetch(APPS_SCRIPT_URL + '?modul=danasimpanan').then(r=>r.json()),
+    fetch(APPS_SCRIPT_URL + '?modul=danapembelianbahan').then(r=>r.json())
+  ]).then(([resSimpanan, resBahan])=>{
+    danaSimpanan = (resSimpanan.data||[])
+      .map(r => normalisasiBaris(r, 'Setor'))
+      .sort((a,b)=> parseTglUrut(b.tglAsli) - parseTglUrut(a.tglAsli));
+    danaBahan = (resBahan.data||[])
+      .map(r => normalisasiBaris(r, 'Setor'))
+      .sort((a,b)=> parseTglUrut(b.tglAsli) - parseTglUrut(a.tglAsli));
+    dataSiap = true;
+    renderDanaList();
+  }).catch(err=>{
+    document.getElementById('danaList').innerHTML = '<div class="empty-state">Gagal memuat data: '+err.message+'</div>';
+    document.getElementById('saldoVal').textContent = 'Rp 0';
+  });
+}
+
+function rowHtml(d){ return `<div class="list-row"><div><div class="l-main">${d.label}</div><div class="l-sub">${d.tgl}</div></div><div class="l-val" style="color:${d.positif?'var(--green)':'var(--red)'}">${d.nilai}</div></div>`; }
+
 function openDanaFull(){
   const data = danaTab==='simpanan'?danaSimpanan:danaBahan;
   document.getElementById('drillTitle').textContent = danaTab==='simpanan' ? 'Seluruh Riwayat Dana Simpanan' : 'Seluruh Riwayat Dana Pembelian Bahan';
-  document.getElementById('drillBody').innerHTML = `<div class="list-card">${data.map(rowHtml).join('')}</div>`;
+  document.getElementById('drillBody').innerHTML = data.length ? `<div class="list-card">${data.map(rowHtml).join('')}</div>` : '<div class="empty-state">Belum ada riwayat.</div>';
   document.getElementById('drillView').classList.add('open');
 }
+
 function renderDanaList(){
+  if(!dataSiap) return;
   const data = danaTab==='simpanan'?danaSimpanan:danaBahan;
   const shown = data.slice(0,10);
-  let html = shown.map(rowHtml).join('');
+  let html = shown.length ? shown.map(rowHtml).join('') : '<div class="empty-state">Belum ada riwayat.</div>';
   if(data.length>10) html += `<div class="seemore" onclick="openDanaFull()">Lihat semua ↗</div>`;
   document.getElementById('danaList').innerHTML = html;
   document.getElementById('saldoLabel').textContent = danaTab==='simpanan'?'Saldo Dana Simpanan':'Saldo Dana Pembelian Bahan';
-  document.getElementById('saldoVal').textContent = danaTab==='simpanan'?'Rp 3.250.000':'Rp 1.080.000';
+  document.getElementById('saldoVal').textContent = formatRupiah(hitungSaldo(data));
 }
+
 document.querySelectorAll('#danaTabs .tab').forEach(t=>t.onclick=()=>{
   document.querySelectorAll('#danaTabs .tab').forEach(x=>x.classList.remove('active'));
   t.classList.add('active');
@@ -177,24 +250,14 @@ document.getElementById('drillBack').onclick=()=>document.getElementById('drillV
 const sheet=document.getElementById('sheet'), sheetOverlay=document.getElementById('sheetOverlay');
 function closeSheet(){sheet.classList.remove('open');sheetOverlay.classList.remove('open');}
 sheetOverlay.onclick=closeSheet;
-function pad3(n){return String(n).padStart(3,'0');}
-function genId(prefix,storeKey){
-  const now=new Date();
-  const tgl=String(now.getDate()).padStart(2,'0')+'/'+String(now.getMonth()+1).padStart(2,'0')+'/'+now.getFullYear();
-  const periodKey=now.getFullYear()+'-'+(now.getMonth()+1);
-  const store=JSON.parse(sessionStorage.getItem(storeKey)||'{}');
-  let counter = store.period===periodKey ? store.counter+1 : 1;
-  sessionStorage.setItem(storeKey, JSON.stringify({period:periodKey, counter}));
-  return prefix+'-'+tgl+'-'+pad3(counter);
-}
+
 function openForm(type){
   const titles={'dana-simpanan':'Dana Simpanan','dana-bahan':'Dana Pembelian Bahan'};
   document.getElementById('sheetTitle').textContent = 'Tambah '+titles[type];
   let html='';
   const tglHariIni=new Date().toISOString().slice(0,10);
   if(type==='dana-simpanan'){
-    html=`<div class="field"><label>ID Dana Simpanan</label><input type="text" value="${genId('DSP','idctr_dsp')}" readonly style="color:rgba(0,0,0,.45);font-weight:500;"></div>
-      <div class="field"><label>Tanggal</label><input type="date" id="f-dsp-tanggal" value="${tglHariIni}" readonly style="color:rgba(0,0,0,.45);font-weight:500;"></div>
+    html=`<div class="field"><label>Tanggal</label><input type="date" id="f-dsp-tanggal" value="${tglHariIni}" readonly style="color:rgba(0,0,0,.45);font-weight:500;"></div>
       <div class="field"><label>Jenis</label><div class="choice-row" id="f-dsp-jenisRow">
         <div class="choice sel" data-jenis="Setor" onclick="selChoice(this)">Setor</div>
         <div class="choice" data-jenis="Tarik" onclick="selChoice(this)">Tarik</div></div></div>
@@ -203,8 +266,7 @@ function openForm(type){
       <div id="f-dsp-status" style="font-size:12.5px;color:var(--muted);margin:-6px 0 10px;display:none;"></div>
       <button class="btn-submit" id="btnSimpanDSP" onclick="simpanDanaSimpananKeSheet()">Simpan</button>`;
   } else {
-    html=`<div class="field"><label>ID Dana Pembelian Bahan</label><input type="text" value="${genId('DPB','idctr_dpb')}" readonly style="color:rgba(0,0,0,.45);font-weight:500;"></div>
-      <div class="field"><label>Tanggal</label><input type="date" id="f-dpb-tanggal" value="${tglHariIni}" readonly style="color:rgba(0,0,0,.45);font-weight:500;"></div>
+    html=`<div class="field"><label>Tanggal</label><input type="date" id="f-dpb-tanggal" value="${tglHariIni}" readonly style="color:rgba(0,0,0,.45);font-weight:500;"></div>
       <div class="field"><label>Jenis</label><div class="choice-row" id="f-dpb-jenisRow">
         <div class="choice sel" data-jenis="Setor" onclick="selChoice(this)">Setor</div>
         <div class="choice" data-jenis="Pakai" onclick="selChoice(this)">Pakai</div></div></div>
@@ -219,11 +281,6 @@ function openForm(type){
 function selChoice(el){ el.parentElement.querySelectorAll('.choice').forEach(c=>c.classList.remove('sel')); el.classList.add('sel'); }
 document.getElementById('fabBtn').onclick=()=>{ openForm(danaTab==='simpanan'?'dana-simpanan':'dana-bahan'); };
 
-// ====================================================================
-// Sambungan ke Apps Script — Dana Simpanan & Dana Pembelian Bahan
-// ====================================================================
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw17AsxQ9s-eLLq4wrcyBIXmipMc0Ak0jSbIpF6NSrN5VVg-0aWlZGqDID9VILfxMFszQ/exec';
-
 function kirimKeSheet(payload, btn, statusEl){
   btn.disabled=true; btn.textContent='Menyimpan...'; statusEl.style.display='none';
   const formBody=new URLSearchParams();
@@ -231,7 +288,7 @@ function kirimKeSheet(payload, btn, statusEl){
   return fetch(APPS_SCRIPT_URL,{method:'POST',body:formBody})
     .then(res=>res.json())
     .then(res=>{
-      if(res.status==='success'){ closeSheet(); }
+      if(res.status==='success'){ closeSheet(); muatDataDana(); }
       else { btn.disabled=false; btn.textContent='Simpan'; statusEl.style.display='block'; statusEl.style.color='var(--red)'; statusEl.textContent='Gagal menyimpan: '+(res.message||'Terjadi kesalahan'); }
     })
     .catch(err=>{ btn.disabled=false; btn.textContent='Simpan'; statusEl.style.display='block'; statusEl.style.color='var(--red)'; statusEl.textContent='Gagal terhubung ke server: '+err.message; });
@@ -259,7 +316,7 @@ function simpanDanaPembelianBahanKeSheet(){
   kirimKeSheet(payload, document.getElementById('btnSimpanDPB'), document.getElementById('f-dpb-status'));
 }
 
-renderDanaList();
+muatDataDana();
 </script>
 </body>
 </html>
