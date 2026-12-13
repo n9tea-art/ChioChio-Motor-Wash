@@ -22,22 +22,16 @@
 html,body{height:100%;}
 body{margin:0;font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--card);}
-
 #app{max-width:430px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;position:relative;}
-
 .topbar{position:sticky;top:0;z-index:10;background:var(--card);padding:calc(14px + env(safe-area-inset-top,0px)) 16px 14px;border-bottom:1px solid var(--border);}
 .topbar h1{font-size:17px;margin:0 0 2px;color:var(--navy);font-weight:800;font-family:Manrope,sans-serif;}
 .topbar p{margin:0;font-size:12px;color:var(--muted);}
-
 .page{padding:14px 16px 110px;flex:1;}
-
 .filterbar{display:flex;gap:8px;margin-bottom:14px;}
 .filterbar select{flex:1;padding:9px 10px;border-radius:10px;border:1px solid var(--border);background:var(--card);font-size:13px;color:var(--text);}
-
 .tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:4px;margin-bottom:14px;overflow-x:auto;}
 .tab{flex:1;text-align:center;padding:8px 6px;font-size:12px;font-weight:700;border-radius:9px;color:var(--muted);white-space:nowrap;cursor:pointer;}
 .tab.active{background:var(--navy);color:#fff;}
-
 .summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
 .summary-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:12px;}
 .summary-card .lbl{font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:4px;}
@@ -45,9 +39,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .summary-total{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;}
 .summary-total .lbl{font-size:13px;font-weight:700;color:var(--muted);}
 .summary-total .val{font-size:15px;font-weight:800;color:var(--orange-d);font-family:Manrope,sans-serif;}
-
 .section-title{font-size:13px;font-weight:700;color:var(--text);margin:4px 0 10px;}
-
 .list-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:14px;}
 .list-row{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--border);cursor:pointer;}
 .list-row:last-child{border-bottom:none;}
@@ -56,24 +48,21 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .list-row .l-sub{font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px;}
 .list-row .l-val{font-size:11.5px;font-weight:700;color:var(--navy);text-align:right;}
 .list-row .l-chev{color:var(--muted);margin-left:8px;}
+.empty-state{text-align:center;padding:28px 14px;color:var(--muted);font-size:12.5px;font-weight:600;}
 .seemore{text-align:center;padding:11px;font-size:12px;font-weight:700;color:var(--navy);cursor:pointer;border-top:1px solid var(--border);}
 .pagination{display:flex;justify-content:center;gap:6px;margin:14px 0;flex-wrap:wrap;}
 .pagination button{width:32px;height:32px;border-radius:9px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:12.5px;font-weight:700;cursor:pointer;}
 .pagination button.active{background:var(--navy);color:#fff;border-color:var(--navy);}
-
 .weektoggle{display:flex;gap:6px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:4px;margin-bottom:14px;}
 .weektoggle button{flex:1;border:0;background:transparent;padding:8px 6px;border-radius:9px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;}
 .weektoggle button.active{background:var(--navy);color:#fff;}
-
 .fab{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(108px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;background:var(--orange);color:#fff;border:none;font-size:26px;box-shadow:0 6px 16px rgba(245,139,31,.4);z-index:15;display:flex;align-items:center;justify-content:center;cursor:pointer;}
-
 .drill{position:fixed;inset:0;background:var(--bg);z-index:30;display:none;max-width:430px;margin:0 auto;overflow-y:auto;}
 .drill.open{display:block;}
 .drill-head{display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 14px;background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;}
 .drill-head button{background:none;border:none;color:var(--navy);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;}
 .drill-head h2{font-size:15px;margin:0;color:var(--navy);font-weight:800;font-family:Manrope,sans-serif;}
 .drill-body{padding:16px 16px calc(110px + env(safe-area-inset-bottom,0px));}
-
 .sheet-overlay{position:fixed;inset:0;background:rgba(10,20,30,.4);z-index:40;display:none;}
 .sheet-overlay.open{display:block;}
 .sheet{position:fixed;left:0;right:0;bottom:0;max-width:430px;margin:0 auto;background:#fff;border-radius:20px 20px 0 0;z-index:41;max-height:88vh;overflow-y:auto;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .25s ease;}
@@ -89,7 +78,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .choice.sel{border-color:var(--navy);background:#EAF1F8;color:var(--navy);}
 .btn-submit{width:100%;background:var(--orange);color:#fff;border:none;padding:13px;border-radius:12px;font-size:14.5px;font-weight:700;margin-top:6px;cursor:pointer;}
 .btn-submit:active{background:var(--orange-d);}
-
+.btn-submit:disabled{opacity:.6;cursor:not-allowed;}
 .item-actions{display:flex;align-items:center;gap:8px;}
 .pencil,.trash{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;}
 .pencil{background:var(--badge-blue);color:var(--navy);}
@@ -104,8 +93,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .confirm-row button{flex:1;padding:11px;border-radius:10px;border:none;font-size:13.5px;font-weight:700;cursor:pointer;}
 .cbtn-cancel{background:#F0F4F8;color:var(--text);}
 .cbtn-del{background:#D94A2B;color:#fff;}
-
-/* ===== Bottom nav (acuan sama persis dengan Dashboard Navy+Oranye) ===== */
 .bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);align-items:center;position:fixed;z-index:30;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:16px;right:16px;max-width:398px;margin:0 auto;height:80px;background:#FFFFFF;border:1px solid var(--border);border-radius:30px;box-shadow:0 12px 28px rgba(10,65,116,.12);}
 .nav-item{height:100%;border:none;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;-webkit-tap-highlight-color:transparent;text-decoration:none;}
 .nav-icon{width:26px;height:26px;display:flex;align-items:center;justify-content:center;}
@@ -120,14 +107,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
   <div class="topbar">
     <h1 id="pageTitle">Laporan</h1>
-    <p id="pageSub">Rekap Tahunan 2026</p>
+    <p id="pageSub">Memuat...</p>
   </div>
 
   <div class="page" id="page-laporan">
     <div class="filterbar">
       <select id="filterMode"><option value="tahunan">Tahunan</option><option value="bulanan">Bulanan</option></select>
       <select id="filterBulan" style="display:none;"></select>
-      <select id="filterTahun"><option>2026</option><option>2025</option></select>
+      <select id="filterTahun"><option value="2026">2026</option><option value="2025">2025</option></select>
     </div>
     <div class="tabs" id="laporanTabs">
       <div class="tab active" data-ltab="pendapatan">Pendapatan</div>
@@ -136,7 +123,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <div class="tab" data-ltab="pemasukan">Pemasukan</div>
     </div>
 
-    <div id="laporanSummary"></div>
+    <div id="laporanSummary"><div class="empty-state">Memuat data...</div></div>
 
     <div class="section-title" id="breakdownTitle">Breakdown per Bulan</div>
     <div class="list-card" id="laporanList"></div>
@@ -159,7 +146,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <p id="confirmText">Data yang dihapus tidak bisa dikembalikan.</p>
       <div class="confirm-row">
         <button class="cbtn-cancel" onclick="document.getElementById('confirmOv').classList.remove('open')">Batal</button>
-        <button class="cbtn-del" onclick="doDeleteDetail()">Hapus</button>
+        <button class="cbtn-del" id="btnKonfirmHapus" onclick="doDeleteDetail()">Hapus</button>
       </div>
     </div>
   </div>
@@ -194,37 +181,109 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </nav>
 
 <script>
-function fmtRp(n){return "Rp "+n.toLocaleString("id-ID");}
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw17AsxQ9s-eLLq4wrcyBIXmipMc0Ak0jSbIpF6NSrN5VVg-0aWlZGqDID9VILfxMFszQ/exec';
+
+function fmtRp(n){return "Rp "+Number(n||0).toLocaleString("id-ID");}
 const namaBulan=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
 const namaBulanPanjang=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
-const bahanKategori=["Obat","Sampo","Kit Body","Kit Ban"];
+document.getElementById('filterBulan').innerHTML = namaBulanPanjang.map((b,i)=>`<option value="${i}">${b}</option>`).join('');
 
-const bulanData = namaBulan.map((nm,i)=>{
-  const motor=80+i*6, pendapatan=motor*38000;
-  const kBahan={Obat:10+i,Sampo:8+i,"Kit Body":5+i,"Kit Ban":4+i};
-  const totalBahan=Object.values(kBahan).reduce((a,b)=>a+b,0);
-  const pengeluaran=1200000+i*45000;
-  return {nama:nm, motor, pendapatan, kBahan, totalBahan, pengeluaran, pemasukan:pendapatan-pengeluaran};
-});
-function daysInMonth(bi){ return [31,28,31,30,31,30,31,31,30,31,30,31][bi]; }
-function hariForBulan(bi){
-  const n=daysInMonth(bi);
-  return Array.from({length:n}).map((_,i)=>{
-    const motor=18+(i%9)*2, pendapatan=motor*38000;
-    const kBahan={Obat:1+i%3,Sampo:1+i%2,"Kit Body":i%4===0?1:0,"Kit Ban":i%5===0?1:0};
-    const totalBahan=Object.values(kBahan).reduce((a,b)=>a+b,0);
-    const pengeluaran=80000+(i%6)*15000;
-    return {day:i+1, tgl:`${i+1} ${namaBulan[bi]} 2026`, motor, pendapatan, kBahan, totalBahan, pengeluaran, pemasukan:pendapatan-pengeluaran};
-  });
+let laporanTab='pendapatan', filterMode='tahunan', filterTahun=2026, selBulan=new Date().getMonth();
+let tahunanCache={}, bulananCache={};
+let drillBulanIdx=0, drillMode='harian', drillPage=0;
+let dataSiap=false;
+
+// ====================================================================
+// Parsing tanggal "dd/MM/yyyy" (sudah dijamin bersih oleh backend)
+// ====================================================================
+function parseTglID(str){
+  const p=String(str).split('/');
+  return {tgl:parseInt(p[0],10), bln:parseInt(p[1],10)-1, thn:parseInt(p[2],10)};
 }
-function weekRanges(bi){
-  const n=daysInMonth(bi);
+function daysInMonth(thn,bi){ return new Date(thn, bi+1, 0).getDate(); }
+function weekRanges(thn,bi){
+  const n=daysInMonth(thn,bi);
   return [[1,7],[8,14],[15,21],[22,n]];
 }
-function weekAgg(bi,wIdx){
-  const [lo,hi]=weekRanges(bi)[wIdx];
-  const days=hariForBulan(bi).filter(d=>d.day>=lo&&d.day<=hi);
-  const kBahan=Object.fromEntries(bahanKategori.map(k=>[k,days.reduce((a,d)=>a+d.kBahan[k],0)]));
+
+// ====================================================================
+// Fetch data asli ke Apps Script
+// ====================================================================
+function fetchRekapTahunan(thn){
+  const key=String(thn);
+  if(tahunanCache[key]) return Promise.resolve(tahunanCache[key]);
+  return fetch(APPS_SCRIPT_URL+'?modul=rekap&tahun='+thn).then(r=>r.json()).then(res=>{
+    tahunanCache[key]=res.data;
+    return res.data;
+  });
+}
+function fetchRekapBulanan(thn,bln){
+  const key=thn+'-'+bln;
+  if(bulananCache[key]) return Promise.resolve(bulananCache[key]);
+  return fetch(APPS_SCRIPT_URL+'?modul=rekap&tahun='+thn+'&bulan='+bln).then(r=>r.json()).then(res=>{
+    bulananCache[key]=res.data;
+    return res.data;
+  });
+}
+function invalidateCache(){
+  // panggil setelah tambah/edit/hapus data, supaya fetch berikutnya ambil data terbaru
+  tahunanCache={}; bulananCache={};
+}
+
+// ====================================================================
+// Agregasi dari data mentah 1 bulan (raw rows) -> bentuk ringkasan 1 bulan
+// (dipakai untuk kartu ringkasan saat mode Bulanan)
+// ====================================================================
+function aggBulanDariRaw(raw){
+  const motor=raw.pendapatan.length;
+  const pendapatan=raw.pendapatan.reduce((a,r)=>a+(Number(r['Tarif'])||0),0);
+  const kBahan={};
+  raw.bahan.forEach(r=>{ const n=r['Nama Bahan']; kBahan[n]=(kBahan[n]||0)+(Number(r['Total Terpakai'])||0); });
+  const totalBahan=Object.values(kBahan).reduce((a,b)=>a+b,0);
+  const pengeluaran=raw.pengeluaran.reduce((a,r)=>a+(Number(r['Jumlah'])||0),0);
+  return {motor,pendapatan,kBahan,totalBahan,pengeluaran,pemasukan:pendapatan-pengeluaran};
+}
+
+// Bentuk 12 "bulan objek" dari hasil rekap tahunan (server sudah agregat per bulan)
+function bulanDataDariTahunan(dataTahunan){
+  return namaBulan.map((nm,i)=>({
+    nama:nm,
+    motor:dataTahunan.pendapatan[i].motor,
+    pendapatan:dataTahunan.pendapatan[i].pendapatan,
+    kBahan:dataTahunan.bahan[i].kBahan,
+    totalBahan:dataTahunan.bahan[i].totalBahan,
+    pengeluaran:dataTahunan.pengeluaran[i].pengeluaran,
+    pemasukan:dataTahunan.pendapatan[i].pendapatan-dataTahunan.pengeluaran[i].pengeluaran
+  }));
+}
+
+// Kelompokkan raw rows 1 bulan jadi per-hari (untuk breakdown Harian)
+function hariDariRaw(raw, thn, bln){
+  const n=daysInMonth(thn,bln);
+  const hasil=[];
+  for(let d=1; d<=n; d++){
+    const pendapatan=raw.pendapatan.filter(r=>parseTglID(r['Tanggal']).tgl===d);
+    const bahan=raw.bahan.filter(r=>parseTglID(r['Tanggal']).tgl===d);
+    const pengeluaran=raw.pengeluaran.filter(r=>parseTglID(r['Tanggal']).tgl===d);
+    const kBahan={};
+    bahan.forEach(r=>{ const nm=r['Nama Bahan']; kBahan[nm]=(kBahan[nm]||0)+(Number(r['Total Terpakai'])||0); });
+    const totalPendapatan=pendapatan.reduce((a,r)=>a+(Number(r['Tarif'])||0),0);
+    const totalBahan=Object.values(kBahan).reduce((a,b)=>a+b,0);
+    const totalPengeluaran=pengeluaran.reduce((a,r)=>a+(Number(r['Jumlah'])||0),0);
+    hasil.push({
+      day:d, tgl:`${d} ${namaBulan[bln]} ${thn}`,
+      motor:pendapatan.length, pendapatan:totalPendapatan,
+      kBahan, totalBahan, pengeluaran:totalPengeluaran,
+      pemasukan:totalPendapatan-totalPengeluaran,
+      rowsPendapatan:pendapatan, rowsBahan:bahan, rowsPengeluaran:pengeluaran
+    });
+  }
+  return hasil;
+}
+function weekAggDariHari(hari, lo, hi){
+  const days=hari.filter(d=>d.day>=lo&&d.day<=hi);
+  const kBahan={};
+  days.forEach(d=>Object.keys(d.kBahan).forEach(k=>{ kBahan[k]=(kBahan[k]||0)+d.kBahan[k]; }));
   return {
     motor:days.reduce((a,d)=>a+d.motor,0),
     pendapatan:days.reduce((a,d)=>a+d.pendapatan,0),
@@ -233,20 +292,61 @@ function weekAgg(bi,wIdx){
     pemasukan:days.reduce((a,d)=>a+d.pemasukan,0)
   };
 }
-const detailMotor=[{nama:"Yamaha Nmax",plat:"DV 9806 XX",jenis:"Trail",harga:50000,ket:""},{nama:"Honda Beat",plat:"DV 1123 AB",jenis:"Harian",harga:30000,ket:"Cuci + semir ban"},{nama:"Honda Vario",plat:"DV 7788 CD",jenis:"Harian",harga:30000,ket:""}];
-const detailPengeluaran=[{ket:"Beli sabun cuci",nominal:120000},{ket:"Servis kompresor",nominal:300000}];
-
-document.getElementById('filterBulan').innerHTML = namaBulanPanjang.map((b,i)=>`<option value="${i}">${b}</option>`).join('');
-
-let laporanTab='pendapatan', filterMode='tahunan', selBulan=9;
 
 function tabLabel(t){return {pendapatan:"Pendapatan",bahan:"Penggunaan Bahan",pengeluaran:"Pengeluaran",pemasukan:"Pemasukan (otomatis)"}[t];}
+function daftarKategoriBahan(kBahan){ return Object.keys(kBahan).filter(k=>kBahan[k]>0); }
+
+// ====================================================================
+// RENDER UTAMA
+// ====================================================================
+let bulanDataTahun=[], hariBulanAktif=[];
+
+function muatDanRender(){
+  dataSiap=false;
+  document.getElementById('laporanSummary').innerHTML='<div class="empty-state">Memuat data...</div>';
+  document.getElementById('laporanList').innerHTML='';
+
+  if(filterMode==='tahunan'){
+    fetchRekapTahunan(filterTahun).then(dataTahunan=>{
+      bulanDataTahun=bulanDataDariTahunan(dataTahunan);
+      dataSiap=true;
+      renderLaporanList();
+    }).catch(err=>{
+      document.getElementById('laporanSummary').innerHTML='<div class="empty-state">Gagal memuat data: '+err.message+'</div>';
+    });
+  } else {
+    fetchRekapBulanan(filterTahun, selBulan).then(raw=>{
+      hariBulanAktif=hariDariRaw(raw, filterTahun, selBulan);
+      dataSiap=true;
+      renderLaporanList();
+    }).catch(err=>{
+      document.getElementById('laporanSummary').innerHTML='<div class="empty-state">Gagal memuat data: '+err.message+'</div>';
+    });
+  }
+}
 
 function renderSummary(){
   const wrap=document.getElementById('laporanSummary');
-  const base = filterMode==='tahunan'
-    ? {motor:bulanData.reduce((a,b)=>a+b.motor,0), pendapatan:bulanData.reduce((a,b)=>a+b.pendapatan,0), kBahan:Object.fromEntries(bahanKategori.map(k=>[k,bulanData.reduce((a,b)=>a+b.kBahan[k],0)])), totalBahan:bulanData.reduce((a,b)=>a+b.totalBahan,0), pengeluaran:bulanData.reduce((a,b)=>a+b.pengeluaran,0), pemasukan:bulanData.reduce((a,b)=>a+b.pemasukan,0)}
-    : bulanData[selBulan];
+  let base;
+  if(filterMode==='tahunan'){
+    base={
+      motor:bulanDataTahun.reduce((a,b)=>a+b.motor,0),
+      pendapatan:bulanDataTahun.reduce((a,b)=>a+b.pendapatan,0),
+      kBahan:(()=>{ const k={}; bulanDataTahun.forEach(b=>Object.keys(b.kBahan).forEach(n=>{k[n]=(k[n]||0)+b.kBahan[n];})); return k; })(),
+      totalBahan:bulanDataTahun.reduce((a,b)=>a+b.totalBahan,0),
+      pengeluaran:bulanDataTahun.reduce((a,b)=>a+b.pengeluaran,0),
+      pemasukan:bulanDataTahun.reduce((a,b)=>a+b.pemasukan,0)
+    };
+  } else {
+    base={
+      motor:hariBulanAktif.reduce((a,d)=>a+d.motor,0),
+      pendapatan:hariBulanAktif.reduce((a,d)=>a+d.pendapatan,0),
+      kBahan:(()=>{ const k={}; hariBulanAktif.forEach(d=>Object.keys(d.kBahan).forEach(n=>{k[n]=(k[n]||0)+d.kBahan[n];})); return k; })(),
+      totalBahan:hariBulanAktif.reduce((a,d)=>a+d.totalBahan,0),
+      pengeluaran:hariBulanAktif.reduce((a,d)=>a+d.pengeluaran,0),
+      pemasukan:hariBulanAktif.reduce((a,d)=>a+d.pemasukan,0)
+    };
+  }
 
   if(laporanTab==='pendapatan'){
     wrap.innerHTML=`<div class="summary-grid">
@@ -254,10 +354,10 @@ function renderSummary(){
       <div class="summary-card"><div class="lbl">Total Pendapatan</div><div class="val">${fmtRp(base.pendapatan)}</div></div>
     </div>`;
   } else if(laporanTab==='bahan'){
-    wrap.innerHTML=`<div class="summary-grid">
-      ${bahanKategori.map(k=>`<div class="summary-card"><div class="lbl">${k}</div><div class="val">${base.kBahan[k]} botol</div></div>`).join('')}
-    </div>
-    <div class="summary-total"><div class="lbl">Total Pemakaian Bahan</div><div class="val">${base.totalBahan} botol</div></div>`;
+    const kategori=daftarKategoriBahan(base.kBahan);
+    wrap.innerHTML = (kategori.length ? `<div class="summary-grid">
+      ${kategori.map(k=>`<div class="summary-card"><div class="lbl">${k}</div><div class="val">${base.kBahan[k]} botol</div></div>`).join('')}
+    </div>` : '') + `<div class="summary-total"><div class="lbl">Total Pemakaian Bahan</div><div class="val">${base.totalBahan} botol</div></div>`;
   } else if(laporanTab==='pengeluaran'){
     wrap.innerHTML=`<div class="summary-total"><div class="lbl">Total Pengeluaran</div><div class="val">${fmtRp(base.pengeluaran)}</div></div>`;
   } else {
@@ -268,7 +368,8 @@ function renderSummary(){
 function rowValFor(t,d){
   if(t==='pendapatan') return {main:d.motor+" motor", val:fmtRp(d.pendapatan)};
   if(t==='bahan'){
-    const breakdown=bahanKategori.filter(k=>d.kBahan[k]>0).map(k=>k+" "+d.kBahan[k]).join(' · ');
+    const kategori=daftarKategoriBahan(d.kBahan);
+    const breakdown=kategori.map(k=>k+" "+d.kBahan[k]).join(' · ');
     return {main:breakdown, val:d.totalBahan+" botol"};
   }
   if(t==='pengeluaran') return {main:"", val:fmtRp(d.pengeluaran)};
@@ -276,13 +377,13 @@ function rowValFor(t,d){
 }
 
 function renderLaporanList(){
-  document.getElementById('pageSub').textContent = (filterMode==='tahunan'?"Rekap Tahunan 2026 · ":`Rekap ${namaBulan[selBulan]} 2026 · `)+tabLabel(laporanTab);
+  document.getElementById('pageSub').textContent = (filterMode==='tahunan'?`Rekap Tahunan ${filterTahun} · `:`Rekap ${namaBulan[selBulan]} ${filterTahun} · `)+tabLabel(laporanTab);
   document.getElementById('breakdownTitle').textContent = filterMode==='tahunan' ? "Breakdown per Bulan" : "Breakdown per Tanggal";
   const wrap=document.getElementById('laporanList');
-  const data = filterMode==='tahunan' ? bulanData : hariForBulan(selBulan);
+  const data = filterMode==='tahunan' ? bulanDataTahun : hariBulanAktif;
   const clickable = laporanTab!=='pemasukan';
   wrap.innerHTML = data.map((d,idx)=>{
-    const label = filterMode==='tahunan' ? d.nama+" 2026" : d.tgl;
+    const label = filterMode==='tahunan' ? d.nama+" "+filterTahun : d.tgl;
     const r = rowValFor(laporanTab,d);
     const onclick = clickable ? (filterMode==='tahunan' ? `onclick="openBulan(${idx})"` : `onclick="openHari(${idx})"`) : '';
     return `<div class="list-row ${clickable?'':'nolink'}" ${onclick}>
@@ -295,31 +396,69 @@ function renderLaporanList(){
 
 const svgPencil='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
 const svgTrash='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>';
-function actionIcons(key){return `<div class="item-actions"><div class="pencil" onclick="editDetailItem('${key}')">${svgPencil}</div><div class="trash" onclick="askDeleteDetail('${key}')">${svgTrash}</div></div>`;}
+
+// Lookup baris aktif yang sedang ditampilkan di detail, dikunci _row, untuk edit/hapus
+let detailRowLookup={};
+function actionIcons(rowNum){return `<div class="item-actions"><div class="pencil" onclick="editDetailItem(${rowNum})">${svgPencil}</div><div class="trash" onclick="askDeleteDetail(${rowNum})">${svgTrash}</div></div>`;}
+
 let delDetailCtx=null;
-function askDeleteDetail(key){
-  delDetailCtx=key;
-  document.getElementById('confirmText').textContent = 'Item ini akan dihapus dari rekap.';
+function askDeleteDetail(rowNum){
+  delDetailCtx=rowNum;
+  document.getElementById('confirmText').textContent = 'Item ini akan dihapus dari Google Sheet secara permanen.';
   document.getElementById('confirmOv').classList.add('open');
 }
 function doDeleteDetail(){
-  document.getElementById('confirmOv').classList.remove('open');
-  const row=document.querySelector(`[data-key="${delDetailCtx}"]`);
-  if(row) row.remove();
+  const btn=document.getElementById('btnKonfirmHapus');
+  btn.disabled=true; btn.textContent='Menghapus...';
+  const formBody=new URLSearchParams();
+  formBody.append('modul', laporanTab);
+  formBody.append('aksi','hapus');
+  formBody.append('row', delDetailCtx);
+  fetch(APPS_SCRIPT_URL,{method:'POST',body:formBody}).then(r=>r.json()).then(res=>{
+    btn.disabled=false; btn.textContent='Hapus';
+    document.getElementById('confirmOv').classList.remove('open');
+    if(res.status==='success'){
+      invalidateCache();
+      document.getElementById('drillView').classList.remove('open');
+      muatDanRender();
+    } else {
+      alert('Gagal menghapus: '+(res.message||'Terjadi kesalahan'));
+    }
+  }).catch(err=>{
+    btn.disabled=false; btn.textContent='Hapus';
+    alert('Gagal terhubung ke server: '+err.message);
+  });
 }
-function editDetailItem(key){
-  openForm(laporanTab,true);
-}
-function detailBodyFor(t,d){
-  if(t==='pendapatan') return `<div class="section-title">Detail Kendaraan</div><div class="list-card">${detailMotor.map((m,i)=>`<div class="list-row nolink" data-key="p${i}"><div><div class="l-main">${i+1}. ${m.nama} — ${m.plat}</div><div class="l-sub" style="font-size:12.5px;">${m.jenis}${m.ket?' · '+m.ket:''}</div></div><div style="display:flex;align-items:center;gap:10px;"><div class="l-val">${fmtRp(m.harga)}</div>${actionIcons('p'+i)}</div></div>`).join('')}</div>`;
-  if(t==='bahan') return `<div class="section-title">Rincian Bahan</div><div class="list-card">${bahanKategori.map((k,i)=>`<div class="list-row nolink" data-key="b${i}"><div class="l-main">${k}</div><div style="display:flex;align-items:center;gap:10px;"><div class="l-val">${d.kBahan[k]} botol</div>${actionIcons('b'+i)}</div></div>`).join('')}</div>`;
-  if(t==='pengeluaran') return `<div class="section-title">Rincian Pengeluaran</div><div class="list-card">${detailPengeluaran.map((p,i)=>`<div class="list-row nolink" data-key="e${i}"><div class="l-main">${p.ket}</div><div style="display:flex;align-items:center;gap:10px;"><div class="l-val">${fmtRp(p.nominal)}</div>${actionIcons('e'+i)}</div></div>`).join('')}</div>`;
-  return '';
+function editDetailItem(rowNum){
+  const data=detailRowLookup[rowNum];
+  if(!data) return;
+  openForm(laporanTab, true, rowNum, data);
 }
 
-let drillBulanIdx=0, drillMode='harian', drillPage=0;
+function detailBodyFor(t,d){
+  detailRowLookup={};
+  if(t==='pendapatan'){
+    d.rowsPendapatan.forEach(r=>detailRowLookup[r['_row']]=r);
+    if(!d.rowsPendapatan.length) return '<div class="empty-state">Belum ada data pada tanggal ini.</div>';
+    return `<div class="section-title">Detail Kendaraan</div><div class="list-card">${d.rowsPendapatan.map((m,i)=>`<div class="list-row nolink"><div><div class="l-main">${i+1}. ${m['Nama Motor']} — ${m['Nomor Polisi']||'-'}</div><div class="l-sub" style="font-size:12.5px;">${m['Jenis Kendaraan']}${m['Keterangan']?' · '+m['Keterangan']:''}</div></div><div style="display:flex;align-items:center;gap:10px;"><div class="l-val">${fmtRp(m['Tarif'])}</div>${actionIcons(m['_row'])}</div></div>`).join('')}</div>`;
+  }
+  if(t==='bahan'){
+    d.rowsBahan.forEach(r=>detailRowLookup[r['_row']]=r);
+    if(!d.rowsBahan.length) return '<div class="empty-state">Belum ada data pada tanggal ini.</div>';
+    return `<div class="section-title">Rincian Bahan</div><div class="list-card">${d.rowsBahan.map(b=>`<div class="list-row nolink"><div><div class="l-main">${b['Nama Bahan']}</div>${b['Keterangan']?`<div class="l-sub">${b['Keterangan']}</div>`:''}</div><div style="display:flex;align-items:center;gap:10px;"><div class="l-val">${b['Total Terpakai']} botol</div>${actionIcons(b['_row'])}</div></div>`).join('')}</div>`;
+  }
+  if(t==='pengeluaran'){
+    d.rowsPengeluaran.forEach(r=>detailRowLookup[r['_row']]=r);
+    if(!d.rowsPengeluaran.length) return '<div class="empty-state">Belum ada data pada tanggal ini.</div>';
+    return `<div class="section-title">Rincian Pengeluaran</div><div class="list-card">${d.rowsPengeluaran.map(p=>`<div class="list-row nolink"><div><div class="l-main">${p['Uraian Pengeluaran']}</div>${p['Keterangan']?`<div class="l-sub">${p['Keterangan']}</div>`:''}</div><div style="display:flex;align-items:center;gap:10px;"><div class="l-val">${fmtRp(p['Jumlah'])}</div>${actionIcons(p['_row'])}</div></div>`).join('')}</div>`;
+  }
+  return '<div class="empty-state">Pemasukan dihitung otomatis dari Pendapatan dikurangi Pengeluaran.</div>';
+}
+
 function renderDrillHarian(bidx){
-  const hari=hariForBulan(bidx);
+  const raw=bulananCache[filterTahun+'-'+bidx];
+  if(!raw) return '<div class="empty-state">Memuat...</div>';
+  const hari=hariDariRaw(raw, filterTahun, bidx);
   const perPage=7, totalPage=Math.ceil(hari.length/perPage);
   if(drillPage>=totalPage) drillPage=totalPage-1;
   const shown=hari.slice(drillPage*perPage,(drillPage+1)*perPage);
@@ -328,13 +467,16 @@ function renderDrillHarian(bidx){
     pag=`<div class="pagination">${Array.from({length:totalPage}).map((_,p)=>`<button class="${p===drillPage?'active':''}" onclick="drillPage=${p};renderDrillBody()">${p+1}</button>`).join('')}</div>`;
   }
   return `<div class="section-title">Rekap Harian</div><div class="list-card">
-    ${shown.map((h)=>{const r=rowValFor(laporanTab,h);return `<div class="list-row" onclick="openHariFromDrill(${bidx},${h.day-1})"><div><div class="l-main">${h.tgl}</div>${r.main?`<div class="l-sub">${r.main}</div>`:''}</div><div style="display:flex;align-items:center;"><div class="l-val">${r.val}</div><span class="l-chev">›</span></div></div>`;}).join('')}
+    ${shown.map((h)=>{const r=rowValFor(laporanTab,h);return `<div class="list-row" onclick="openHariFromDrill(${bidx},${h.day})"><div><div class="l-main">${h.tgl}</div>${r.main?`<div class="l-sub">${r.main}</div>`:''}</div><div style="display:flex;align-items:center;"><div class="l-val">${r.val}</div><span class="l-chev">›</span></div></div>`;}).join('')}
   </div>${pag}`;
 }
 function renderDrillMingguan(bidx){
-  const ranges=weekRanges(bidx);
+  const raw=bulananCache[filterTahun+'-'+bidx];
+  if(!raw) return '<div class="empty-state">Memuat...</div>';
+  const hari=hariDariRaw(raw, filterTahun, bidx);
+  const ranges=weekRanges(filterTahun,bidx);
   return `<div class="section-title">Rekap Mingguan</div><div class="list-card">
-    ${ranges.map((rg,wi)=>{const w=weekAgg(bidx,wi);const r=rowValFor(laporanTab,w);return `<div class="list-row" onclick="openMinggu(${bidx},${wi})"><div><div class="l-main">Minggu ${wi+1}</div>${r.main?`<div class="l-sub">${r.main}</div>`:''}</div><div style="display:flex;align-items:center;"><div class="l-val">${r.val}</div><span class="l-chev">›</span></div></div>`;}).join('')}
+    ${ranges.map((rg,wi)=>{const w=weekAggDariHari(hari,rg[0],rg[1]);const r=rowValFor(laporanTab,w);return `<div class="list-row" onclick="openMinggu(${bidx},${wi})"><div><div class="l-main">Minggu ${wi+1}</div>${r.main?`<div class="l-sub">${r.main}</div>`:''}</div><div style="display:flex;align-items:center;"><div class="l-val">${r.val}</div><span class="l-chev">›</span></div></div>`;}).join('')}
   </div>`;
 }
 function renderDrillBody(){
@@ -344,28 +486,34 @@ function renderDrillBody(){
     </div>` + (laporanTab==='pemasukan' ? renderDrillHarian(drillBulanIdx) : (drillMode==='harian'?renderDrillHarian(drillBulanIdx):renderDrillMingguan(drillBulanIdx)));
 }
 function openMinggu(bidx,wIdx){
-  const [lo,hi]=weekRanges(bidx)[wIdx];
-  const hari=hariForBulan(bidx).filter(d=>d.day>=lo&&d.day<=hi);
-  document.getElementById('drillTitle').textContent = `Minggu ${wIdx+1} — ${namaBulan[bidx]} 2026`;
+  const raw=bulananCache[filterTahun+'-'+bidx];
+  const hari=hariDariRaw(raw, filterTahun, bidx);
+  const ranges=weekRanges(filterTahun,bidx);
+  const [lo,hi]=ranges[wIdx];
+  const hariMinggu=hari.filter(d=>d.day>=lo&&d.day<=hi);
+  document.getElementById('drillTitle').textContent = `Minggu ${wIdx+1} — ${namaBulan[bidx]} ${filterTahun}`;
   document.getElementById('drillBody').innerHTML = `<div class="section-title">Rincian Harian</div><div class="list-card">
-    ${hari.map((h)=>{const r=rowValFor(laporanTab,h);return `<div class="list-row" onclick="openHariFromDrill(${bidx},${h.day-1})"><div><div class="l-main">${h.tgl}</div>${r.main?`<div class="l-sub">${r.main}</div>`:''}</div><div style="display:flex;align-items:center;"><div class="l-val">${r.val}</div><span class="l-chev">›</span></div></div>`;}).join('')}
+    ${hariMinggu.map((h)=>{const r=rowValFor(laporanTab,h);return `<div class="list-row" onclick="openHariFromDrill(${bidx},${h.day})"><div><div class="l-main">${h.tgl}</div>${r.main?`<div class="l-sub">${r.main}</div>`:''}</div><div style="display:flex;align-items:center;"><div class="l-val">${r.val}</div><span class="l-chev">›</span></div></div>`;}).join('')}
   </div>`;
 }
 function openBulan(idx){
   drillBulanIdx=idx; drillMode='harian'; drillPage=0;
-  const b=bulanData[idx];
-  document.getElementById('drillTitle').textContent = b.nama+" 2026 — "+tabLabel(laporanTab);
-  renderDrillBody();
+  const b=bulanDataTahun[idx];
+  document.getElementById('drillTitle').textContent = b.nama+" "+filterTahun+" — "+tabLabel(laporanTab);
+  document.getElementById('drillBody').innerHTML = '<div class="empty-state">Memuat data bulan ini...</div>';
   document.getElementById('drillView').classList.add('open');
+  fetchRekapBulanan(filterTahun, idx).then(()=>renderDrillBody());
 }
 function openHari(idx){
-  const d=hariForBulan(selBulan)[idx];
+  const d=hariBulanAktif[idx];
   document.getElementById('drillTitle').textContent = d.tgl;
   document.getElementById('drillBody').innerHTML = detailBodyFor(laporanTab,d);
   document.getElementById('drillView').classList.add('open');
 }
-function openHariFromDrill(bidx,hidx){
-  const d=hariForBulan(bidx)[hidx];
+function openHariFromDrill(bidx,dayNum){
+  const raw=bulananCache[filterTahun+'-'+bidx];
+  const hari=hariDariRaw(raw, filterTahun, bidx);
+  const d=hari.find(x=>x.day===dayNum);
   document.getElementById('drillTitle').textContent = d.tgl;
   document.getElementById('drillBody').innerHTML = detailBodyFor(laporanTab,d);
 }
@@ -374,74 +522,76 @@ document.getElementById('drillBack').onclick=()=>document.getElementById('drillV
 document.getElementById('filterMode').onchange=e=>{
   filterMode=e.target.value;
   document.getElementById('filterBulan').style.display = filterMode==='bulanan' ? 'block':'none';
-  renderLaporanList(); updateFab();
+  muatDanRender(); updateFab();
 };
-document.getElementById('filterBulan').onchange=e=>{ selBulan=+e.target.value; renderLaporanList(); };
+document.getElementById('filterBulan').onchange=e=>{ selBulan=+e.target.value; muatDanRender(); };
+document.getElementById('filterTahun').onchange=e=>{ filterTahun=+e.target.value; muatDanRender(); };
+document.getElementById('filterBulan').value=String(selBulan);
 
 document.querySelectorAll('#laporanTabs .tab').forEach(t=>t.onclick=()=>{
   document.querySelectorAll('#laporanTabs .tab').forEach(x=>x.classList.remove('active'));
   t.classList.add('active');
   laporanTab=t.dataset.ltab;
-  renderLaporanList(); updateFab();
+  if(dataSiap) renderLaporanList();
+  updateFab();
 });
 
 function updateFab(){
   const fab=document.getElementById('fabBtn');
-  if(laporanTab==='pemasukan'){ fab.style.display='none'; }
-  else { fab.style.display='flex'; }
+  fab.style.display = laporanTab==='pemasukan' ? 'none' : 'flex';
 }
-document.getElementById('fabBtn').onclick=()=>{ openForm(laporanTab); };
+document.getElementById('fabBtn').onclick=()=>{ openForm(laporanTab, false); };
 
 const sheet=document.getElementById('sheet'), sheetOverlay=document.getElementById('sheetOverlay');
 function closeSheet(){sheet.classList.remove('open');sheetOverlay.classList.remove('open');}
 sheetOverlay.onclick=closeSheet;
-function pad3(n){return String(n).padStart(3,'0');}
-function genId(prefix,storeKey){
-  const now=new Date();
-  const tgl=String(now.getDate()).padStart(2,'0')+'/'+String(now.getMonth()+1).padStart(2,'0')+'/'+now.getFullYear();
-  const periodKey=now.getFullYear()+'-'+(now.getMonth()+1);
-  const store=JSON.parse(sessionStorage.getItem(storeKey)||'{}');
-  let counter = store.period===periodKey ? store.counter+1 : 1;
-  sessionStorage.setItem(storeKey, JSON.stringify({period:periodKey, counter}));
-  return prefix+'-'+tgl+'-'+pad3(counter);
-}
-function openForm(type,isEdit){
+
+// ====================================================================
+// Form Tambah & Edit — isEdit=true pakai data existing (tidak generate ID/tanggal baru,
+// ID & Tanggal dikunci karena tidak boleh diubah; row dipakai untuk aksi edit ke backend)
+// ====================================================================
+function openForm(type, isEdit, rowNum, existing){
   const titles={pendapatan:'Pendapatan',bahan:'Penggunaan Bahan',pengeluaran:'Pengeluaran'};
   document.getElementById('sheetTitle').textContent = (isEdit?'Edit ':'Tambah ')+titles[type];
   let html='';
+  const tglHariIni=new Date().toISOString().slice(0,10);
+
   if(type==='pendapatan'){
-    const tglHariIni=new Date().toISOString().slice(0,10);
-    html=`<div class="field"><label>ID Pendapatan</label><input type="text" value="${genId('PDT','idctr_pdt')}" readonly style="color:rgba(0,0,0,.45);font-weight:500;"></div>
-      <div class="field"><label>Tanggal</label><input type="date" id="f-pdt-tanggal" value="${tglHariIni}" readonly style="color:rgba(0,0,0,.45);font-weight:500;"></div>
-      <div class="field"><label>Nama Motor</label><input type="text" id="f-pdt-namaMotor" placeholder="cth: Honda Beat"></div>
+    const namaMotor=isEdit?existing['Nama Motor']:'';
+    const plat=isEdit?existing['Nomor Polisi']:'';
+    const jenis=isEdit?existing['Jenis Kendaraan']:'Harian';
+    const tarif=isEdit?existing['Tarif']:30000;
+    const ket=isEdit?existing['Keterangan']:'';
+    html=`<div class="field"><label>Tanggal</label><input type="date" value="${tglHariIni}" readonly></div>
+      <div class="field"><label>Nama Motor</label><input type="text" id="f-pdt-namaMotor" value="${namaMotor||''}" placeholder="cth: Honda Beat"></div>
       <div class="field"><label>Jenis Kendaraan</label><div class="choice-row" id="f-pdt-jenisRow">
-        <div class="choice sel" data-jenis="Harian" onclick="selChoice(this,'harian')">Harian<br><small>Rp 30.000</small></div>
-        <div class="choice" data-jenis="Trail" onclick="selChoice(this,'trail')">Trail<br><small>Rp 50.000</small></div></div></div>
-      <div class="field"><label>Plat Nomor</label><input type="text" id="f-pdt-plat" placeholder="DV 1234 XX"></div>
-      <div class="field"><label>Tarif</label><input type="text" id="f-pdt-tarif" value="30000" readonly></div>
-      <div class="field"><label>Keterangan (opsional)</label><input type="text" id="f-pdt-ket" placeholder="cth: Cuci + semir ban"></div>
-      <div id="f-pdt-status" style="font-size:12.5px;color:var(--muted);margin:-6px 0 10px;display:none;"></div>`;
+        <div class="choice ${jenis==='Harian'?'sel':''}" data-jenis="Harian" onclick="selChoice(this,'harian')">Harian<br><small>Rp 30.000</small></div>
+        <div class="choice ${jenis==='Trail'?'sel':''}" data-jenis="Trail" onclick="selChoice(this,'trail')">Trail<br><small>Rp 50.000</small></div></div></div>
+      <div class="field"><label>Plat Nomor</label><input type="text" id="f-pdt-plat" value="${plat||''}" placeholder="DV 1234 XX"></div>
+      <div class="field"><label>Tarif</label><input type="text" id="f-pdt-tarif" value="${tarif}" readonly></div>
+      <div class="field"><label>Keterangan (opsional)</label><input type="text" id="f-pdt-ket" value="${ket||''}" placeholder="cth: Cuci + semir ban"></div>
+      <div id="f-pdt-status" style="font-size:12.5px;color:var(--muted);margin:-6px 0 10px;display:none;"></div>
+      <button class="btn-submit" id="btnSimpanPendapatan" onclick="simpanPendapatanKeSheet(${isEdit},${rowNum})">${isEdit?'Simpan Perubahan':'Simpan'}</button>`;
   } else if(type==='bahan'){
-    html=`<div class="field"><label>Tanggal</label><input type="date" id="f-bhn-tanggal" value="${new Date().toISOString().slice(0,10)}" readonly style="color:rgba(0,0,0,.45);font-weight:500;"></div>
-      <div class="field"><label>Nama Bahan</label><select id="f-bhn-nama">${bahanKategori.map(k=>`<option>${k}</option>`).join('')}</select></div>
-      <div class="field"><label>Jumlah Terpakai (botol)</label><input type="number" id="f-bhn-jumlah" placeholder="0"></div>
-      <div id="f-bhn-status" style="font-size:12.5px;color:var(--muted);margin:-6px 0 10px;display:none;"></div>`;
+    const namaBahan=isEdit?existing['Nama Bahan']:'';
+    const jumlah=isEdit?existing['Total Terpakai']:'';
+    const ket=isEdit?existing['Keterangan']:'';
+    html=`<div class="field"><label>Tanggal</label><input type="date" value="${tglHariIni}" readonly></div>
+      <div class="field"><label>Nama Bahan</label><input type="text" id="f-bhn-nama" value="${namaBahan||''}" placeholder="cth: Shampoo Motor"></div>
+      <div class="field"><label>Jumlah Terpakai (botol)</label><input type="number" id="f-bhn-jumlah" value="${jumlah||''}" placeholder="0"></div>
+      <div class="field"><label>Keterangan (opsional)</label><input type="text" id="f-bhn-ket" value="${ket||''}" placeholder="cth: Pemakaian harian"></div>
+      <div id="f-bhn-status" style="font-size:12.5px;color:var(--muted);margin:-6px 0 10px;display:none;"></div>
+      <button class="btn-submit" id="btnSimpanBahan" onclick="simpanBahanKeSheet(${isEdit},${rowNum})">${isEdit?'Simpan Perubahan':'Simpan'}</button>`;
   } else if(type==='pengeluaran'){
-    html=`<div class="field"><label>ID Pengeluaran</label><input type="text" value="${genId('PNG','idctr_png')}" readonly style="color:rgba(0,0,0,.45);font-weight:500;"></div>
-      <div class="field"><label>Tanggal</label><input type="date" id="f-png-tanggal" value="${new Date().toISOString().slice(0,10)}" readonly style="color:rgba(0,0,0,.45);font-weight:500;"></div>
-      <div class="field"><label>Uraian Pengeluaran</label><input type="text" id="f-png-uraian" placeholder="cth: Beli sabun cuci"></div>
-      <div class="field"><label>Nominal</label><input type="number" id="f-png-nominal" placeholder="0"></div>
-      <div class="field"><label>Keterangan (opsional)</label><input type="text" id="f-png-ket" placeholder="cth: untuk stok 1 bulan"></div>
-      <div id="f-png-status" style="font-size:12.5px;color:var(--muted);margin:-6px 0 10px;display:none;"></div>`;
-  }
-  if(type==='pendapatan'){
-    html += `<button class="btn-submit" id="btnSimpanPendapatan" onclick="simpanPendapatanKeSheet()">Simpan</button>`;
-  } else if(type==='bahan'){
-    html += `<button class="btn-submit" id="btnSimpanBahan" onclick="simpanBahanKeSheet()">Simpan</button>`;
-  } else if(type==='pengeluaran'){
-    html += `<button class="btn-submit" id="btnSimpanPengeluaran" onclick="simpanPengeluaranKeSheet()">Simpan</button>`;
-  } else {
-    html += `<button class="btn-submit" onclick="closeSheet()">Simpan</button>`;
+    const uraian=isEdit?existing['Uraian Pengeluaran']:'';
+    const nominal=isEdit?existing['Jumlah']:'';
+    const ket=isEdit?existing['Keterangan']:'';
+    html=`<div class="field"><label>Tanggal</label><input type="date" value="${tglHariIni}" readonly></div>
+      <div class="field"><label>Uraian Pengeluaran</label><input type="text" id="f-png-uraian" value="${uraian||''}" placeholder="cth: Beli sabun cuci"></div>
+      <div class="field"><label>Nominal</label><input type="number" id="f-png-nominal" value="${nominal||''}" placeholder="0"></div>
+      <div class="field"><label>Keterangan (opsional)</label><input type="text" id="f-png-ket" value="${ket||''}" placeholder="cth: untuk stok 1 bulan"></div>
+      <div id="f-png-status" style="font-size:12.5px;color:var(--muted);margin:-6px 0 10px;display:none;"></div>
+      <button class="btn-submit" id="btnSimpanPengeluaran" onclick="simpanPengeluaranKeSheet(${isEdit},${rowNum})">${isEdit?'Simpan Perubahan':'Simpan'}</button>`;
   }
   document.getElementById('sheetBody').innerHTML=html;
   sheet.classList.add('open'); sheetOverlay.classList.add('open');
@@ -453,57 +603,18 @@ function selChoice(el,v){
   if(v==='trail'){ document.getElementById('f-pdt-tarif').value='50000'; }
 }
 
-function simpanBahanKeSheet(){
-  const btn=document.getElementById('btnSimpanBahan');
-  const statusEl=document.getElementById('f-bhn-status');
-  const payload={
-    modul:'bahan',
-    namaBahan:document.getElementById('f-bhn-nama').value,
-    totalTerpakai:Number(document.getElementById('f-bhn-jumlah').value)||0
-  };
+function kirimKeSheet(payload, btn, statusEl){
   btn.disabled=true; btn.textContent='Menyimpan...'; statusEl.style.display='none';
   const formBody=new URLSearchParams();
   Object.keys(payload).forEach(k=>formBody.append(k,payload[k]));
-  fetch(APPS_SCRIPT_URL,{method:'POST',body:formBody})
-    .then(res=>res.json())
-    .then(res=>{
-      if(res.status==='success'){ closeSheet(); }
-      else { btn.disabled=false; btn.textContent='Simpan'; statusEl.style.display='block'; statusEl.style.color='var(--red)'; statusEl.textContent='Gagal menyimpan: '+(res.message||'Terjadi kesalahan'); }
-    })
-    .catch(err=>{ btn.disabled=false; btn.textContent='Simpan'; statusEl.style.display='block'; statusEl.style.color='var(--red)'; statusEl.textContent='Gagal terhubung ke server: '+err.message; });
+  return fetch(APPS_SCRIPT_URL,{method:'POST',body:formBody}).then(res=>res.json()).then(res=>{
+    if(res.status==='success'){ closeSheet(); invalidateCache(); document.getElementById('drillView').classList.remove('open'); muatDanRender(); }
+    else { btn.disabled=false; btn.textContent='Simpan'; statusEl.style.display='block'; statusEl.style.color='var(--red)'; statusEl.textContent='Gagal menyimpan: '+(res.message||'Terjadi kesalahan'); }
+  }).catch(err=>{ btn.disabled=false; btn.textContent='Simpan'; statusEl.style.display='block'; statusEl.style.color='var(--red)'; statusEl.textContent='Gagal terhubung ke server: '+err.message; });
 }
 
-function simpanPengeluaranKeSheet(){
-  const btn=document.getElementById('btnSimpanPengeluaran');
-  const statusEl=document.getElementById('f-png-status');
-  const payload={
-    modul:'pengeluaran',
-    uraianPengeluaran:document.getElementById('f-png-uraian').value,
-    jumlah:Number(document.getElementById('f-png-nominal').value)||0,
-    keterangan:document.getElementById('f-png-ket').value
-  };
-  btn.disabled=true; btn.textContent='Menyimpan...'; statusEl.style.display='none';
-  const formBody=new URLSearchParams();
-  Object.keys(payload).forEach(k=>formBody.append(k,payload[k]));
-  fetch(APPS_SCRIPT_URL,{method:'POST',body:formBody})
-    .then(res=>res.json())
-    .then(res=>{
-      if(res.status==='success'){ closeSheet(); }
-      else { btn.disabled=false; btn.textContent='Simpan'; statusEl.style.display='block'; statusEl.style.color='var(--red)'; statusEl.textContent='Gagal menyimpan: '+(res.message||'Terjadi kesalahan'); }
-    })
-    .catch(err=>{ btn.disabled=false; btn.textContent='Simpan'; statusEl.style.display='block'; statusEl.style.color='var(--red)'; statusEl.textContent='Gagal terhubung ke server: '+err.message; });
-}
-
-// ====================================================================
-// Sambungan ke Apps Script — modul Pendapatan (POST simpan data)
-// ====================================================================
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw17AsxQ9s-eLLq4wrcyBIXmipMc0Ak0jSbIpF6NSrN5VVg-0aWlZGqDID9VILfxMFszQ/exec';
-
-function simpanPendapatanKeSheet(){
-  const btn=document.getElementById('btnSimpanPendapatan');
-  const statusEl=document.getElementById('f-pdt-status');
+function simpanPendapatanKeSheet(isEdit,rowNum){
   const jenisEl=document.querySelector('#f-pdt-jenisRow .choice.sel');
-
   const payload={
     modul:'pendapatan',
     namaMotor:document.getElementById('f-pdt-namaMotor').value,
@@ -512,35 +623,31 @@ function simpanPendapatanKeSheet(){
     tarif:Number(document.getElementById('f-pdt-tarif').value)||0,
     keterangan:document.getElementById('f-pdt-ket').value
   };
-
-  btn.disabled=true; btn.textContent='Menyimpan...';
-  statusEl.style.display='none';
-
-  const formBody=new URLSearchParams();
-  Object.keys(payload).forEach(k=>formBody.append(k,payload[k]));
-
-  fetch(APPS_SCRIPT_URL,{
-    method:'POST',
-    body:formBody
-  })
-  .then(res=>res.json())
-  .then(res=>{
-    if(res.status==='success'){
-      closeSheet();
-    } else {
-      btn.disabled=false; btn.textContent='Simpan';
-      statusEl.style.display='block'; statusEl.style.color='var(--red)';
-      statusEl.textContent='Gagal menyimpan: '+(res.message||'Terjadi kesalahan');
-    }
-  })
-  .catch(err=>{
-    btn.disabled=false; btn.textContent='Simpan';
-    statusEl.style.display='block'; statusEl.style.color='var(--red)';
-    statusEl.textContent='Gagal terhubung ke server: '+err.message;
-  });
+  if(isEdit){ payload.aksi='edit'; payload.row=rowNum; }
+  kirimKeSheet(payload, document.getElementById('btnSimpanPendapatan'), document.getElementById('f-pdt-status'));
+}
+function simpanBahanKeSheet(isEdit,rowNum){
+  const payload={
+    modul:'bahan',
+    namaBahan:document.getElementById('f-bhn-nama').value,
+    totalTerpakai:Number(document.getElementById('f-bhn-jumlah').value)||0,
+    keterangan:document.getElementById('f-bhn-ket').value
+  };
+  if(isEdit){ payload.aksi='edit'; payload.row=rowNum; }
+  kirimKeSheet(payload, document.getElementById('btnSimpanBahan'), document.getElementById('f-bhn-status'));
+}
+function simpanPengeluaranKeSheet(isEdit,rowNum){
+  const payload={
+    modul:'pengeluaran',
+    uraianPengeluaran:document.getElementById('f-png-uraian').value,
+    jumlah:Number(document.getElementById('f-png-nominal').value)||0,
+    keterangan:document.getElementById('f-png-ket').value
+  };
+  if(isEdit){ payload.aksi='edit'; payload.row=rowNum; }
+  kirimKeSheet(payload, document.getElementById('btnSimpanPengeluaran'), document.getElementById('f-png-status'));
 }
 
-renderLaporanList();
+muatDanRender();
 updateFab();
 </script>
 </body>
