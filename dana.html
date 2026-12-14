@@ -263,11 +263,15 @@ const sheet=document.getElementById('sheet'), sheetOverlay=document.getElementBy
 function closeSheet(){sheet.classList.remove('open');sheetOverlay.classList.remove('open');}
 sheetOverlay.onclick=closeSheet;
 
+function tanggalHariIniWIB(){
+  const fmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta', year:'numeric', month:'2-digit', day:'2-digit' });
+  return fmt.format(new Date());
+}
 function openForm(type){
   const titles={'dana-simpanan':'Dana Simpanan','dana-bahan':'Dana Pembelian Bahan'};
   document.getElementById('sheetTitle').textContent = 'Tambah '+titles[type];
   let html='';
-  const tglHariIni=new Date().toISOString().slice(0,10);
+  const tglHariIni=tanggalHariIniWIB();
   if(type==='dana-simpanan'){
     html=`<div class="field"><label>Tanggal</label><input type="date" id="f-dsp-tanggal" value="${tglHariIni}" readonly style="color:rgba(0,0,0,.45);font-weight:500;"></div>
       <div class="field"><label>Jenis</label><div class="choice-row" id="f-dsp-jenisRow">

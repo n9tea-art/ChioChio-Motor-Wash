@@ -184,6 +184,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw17AsxQ9s-eLLq4wrcyBIXmipMc0Ak0jSbIpF6NSrN5VVg-0aWlZGqDID9VILfxMFszQ/exec';
 
 function fmtRp(n){return "Rp "+Number(n||0).toLocaleString("id-ID");}
+function tanggalHariIniWIB(){
+  const fmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta', year:'numeric', month:'2-digit', day:'2-digit' });
+  return fmt.format(new Date());
+}
 const namaBulan=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
 const namaBulanPanjang=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
 document.getElementById('filterBulan').innerHTML = namaBulanPanjang.map((b,i)=>`<option value="${i}">${b}</option>`).join('');
@@ -238,7 +242,7 @@ function aggBulanDariRaw(raw){
   const motor=raw.pendapatan.length;
   const pendapatan=raw.pendapatan.reduce((a,r)=>a+(Number(r['Tarif'])||0),0);
   const kBahan={};
-  raw.bahan.forEach(r=>{ const n=r['Nama Bahan']; kBahan[n]=(kBahan[n]||0)+(Number(r['Total Terpakai'])||0); });
+  raw.bahan.forEach(r=>{ const n=r['Nama Bahan']; kBahan[n]=(kBahan[n]||0)+(Number(r['Terpakai'])||0); });
   const totalBahan=Object.values(kBahan).reduce((a,b)=>a+b,0);
   const pengeluaran=raw.pengeluaran.reduce((a,r)=>a+(Number(r['Jumlah'])||0),0);
   return {motor,pendapatan,kBahan,totalBahan,pengeluaran,pemasukan:pendapatan-pengeluaran};
@@ -266,7 +270,7 @@ function hariDariRaw(raw, thn, bln){
     const bahan=raw.bahan.filter(r=>parseTglID(r['Tanggal']).tgl===d);
     const pengeluaran=raw.pengeluaran.filter(r=>parseTglID(r['Tanggal']).tgl===d);
     const kBahan={};
-    bahan.forEach(r=>{ const nm=r['Nama Bahan']; kBahan[nm]=(kBahan[nm]||0)+(Number(r['Total Terpakai'])||0); });
+    bahan.forEach(r=>{ const nm=r['Nama Bahan']; kBahan[nm]=(kBahan[nm]||0)+(Number(r['Terpakai'])||0); });
     const totalPendapatan=pendapatan.reduce((a,r)=>a+(Number(r['Tarif'])||0),0);
     const totalBahan=Object.values(kBahan).reduce((a,b)=>a+b,0);
     const totalPengeluaran=pengeluaran.reduce((a,r)=>a+(Number(r['Jumlah'])||0),0);
@@ -445,7 +449,7 @@ function detailBodyFor(t,d){
   if(t==='bahan'){
     d.rowsBahan.forEach(r=>detailRowLookup[r['_row']]=r);
     if(!d.rowsBahan.length) return '<div class="empty-state">Belum ada data pada tanggal ini.</div>';
-    return `<div class="section-title">Rincian Bahan</div><div class="list-card">${d.rowsBahan.map(b=>`<div class="list-row nolink"><div><div class="l-main">${b['Nama Bahan']}</div>${b['Keterangan']?`<div class="l-sub">${b['Keterangan']}</div>`:''}</div><div style="display:flex;align-items:center;gap:10px;"><div class="l-val">${b['Total Terpakai']} botol</div>${actionIcons(b['_row'])}</div></div>`).join('')}</div>`;
+    return `<div class="section-title">Rincian Bahan</div><div class="list-card">${d.rowsBahan.map(b=>`<div class="list-row nolink"><div><div class="l-main">${b['Nama Bahan']}</div>${b['Keterangan']?`<div class="l-sub">${b['Keterangan']}</div>`:''}</div><div style="display:flex;align-items:center;gap:10px;"><div class="l-val">${b['Terpakai']} botol</div>${actionIcons(b['_row'])}</div></div>`).join('')}</div>`;
   }
   if(t==='pengeluaran'){
     d.rowsPengeluaran.forEach(r=>detailRowLookup[r['_row']]=r);
@@ -554,7 +558,7 @@ function openForm(type, isEdit, rowNum, existing){
   const titles={pendapatan:'Pendapatan',bahan:'Penggunaan Bahan',pengeluaran:'Pengeluaran'};
   document.getElementById('sheetTitle').textContent = (isEdit?'Edit ':'Tambah ')+titles[type];
   let html='';
-  const tglHariIni=new Date().toISOString().slice(0,10);
+  const tglHariIni=tanggalHariIniWIB();
 
   if(type==='pendapatan'){
     const namaMotor=isEdit?existing['Nama Motor']:'';
@@ -574,7 +578,7 @@ function openForm(type, isEdit, rowNum, existing){
       <button class="btn-submit" id="btnSimpanPendapatan" onclick="simpanPendapatanKeSheet(${isEdit},${rowNum})">${isEdit?'Simpan Perubahan':'Simpan'}</button>`;
   } else if(type==='bahan'){
     const namaBahan=isEdit?existing['Nama Bahan']:'';
-    const jumlah=isEdit?existing['Total Terpakai']:'';
+    const jumlah=isEdit?existing['Terpakai']:'';
     const ket=isEdit?existing['Keterangan']:'';
     html=`<div class="field"><label>Tanggal</label><input type="date" value="${tglHariIni}" readonly></div>
       <div class="field"><label>Nama Bahan</label><input type="text" id="f-bhn-nama" value="${namaBahan||''}" placeholder="cth: Shampoo Motor"></div>
