@@ -192,6 +192,9 @@ const namaBulan=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","No
 const namaBulanPanjang=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
 document.getElementById('filterBulan').innerHTML = namaBulanPanjang.map((b,i)=>`<option value="${i}">${b}</option>`).join('');
 
+// Kategori Bahan — FIXED, tidak nyambung ke Pengaturan
+const KATEGORI_BAHAN=["Shampo","Kit Body","Kit Ban","Obat"];
+
 let laporanTab='pendapatan', filterMode='tahunan', filterTahun=2026, selBulan=new Date().getMonth();
 let tahunanCache={}, bulananCache={};
 let drillBulanIdx=0, drillMode='harian', drillPage=0;
@@ -581,7 +584,9 @@ function openForm(type, isEdit, rowNum, existing){
     const jumlah=isEdit?existing['Terpakai']:'';
     const ket=isEdit?existing['Keterangan']:'';
     html=`<div class="field"><label>Tanggal</label><input type="date" value="${tglHariIni}" readonly></div>
-      <div class="field"><label>Nama Bahan</label><input type="text" id="f-bhn-nama" value="${namaBahan||''}" placeholder="cth: Shampoo Motor"></div>
+      <div class="field"><label>Nama Bahan</label><select id="f-bhn-nama">
+        ${KATEGORI_BAHAN.map(k=>`<option value="${k}" ${namaBahan===k?'selected':''}>${k}</option>`).join('')}
+      </select></div>
       <div class="field"><label>Jumlah Terpakai (botol)</label><input type="number" id="f-bhn-jumlah" value="${jumlah||''}" placeholder="0"></div>
       <div class="field"><label>Keterangan (opsional)</label><input type="text" id="f-bhn-ket" value="${ket||''}" placeholder="cth: Pemakaian harian"></div>
       <div id="f-bhn-status" style="font-size:12.5px;color:var(--muted);margin:-6px 0 10px;display:none;"></div>
