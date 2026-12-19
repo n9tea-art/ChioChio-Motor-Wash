@@ -73,7 +73,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .field label{display:block;font-size:12px;font-weight:600;color:var(--text);margin-bottom:6px;}
 .field select,.field input{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:10px;font-size:14px;background:#fafbfc;color:var(--text);}
 .field select,.field input[type="date"]{padding-right:28px;}
-.filterbar select{padding-right:40px;}
+.filterbar select,.field select{
+  appearance:none;-webkit-appearance:none;-moz-appearance:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat:no-repeat;
+  background-position:right 12px center;
+  padding-right:34px;
+}
 .field input[readonly]{background:#F0F4F8;color:var(--navy);font-weight:700;}
 .choice-row{display:flex;gap:8px;}
 .choice{flex:1;text-align:center;padding:10px;border:1.5px solid var(--border);border-radius:10px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;}
