@@ -371,7 +371,7 @@ function renderSummary(){
   } else if(laporanTab==='bahan'){
     const kategori=daftarKategoriBahan(base.kBahan);
     wrap.innerHTML = (kategori.length ? `<div class="summary-grid">
-      ${kategori.map(k=>`<div class="summary-card"><div class="lbl">${k}</div><div class="val">${base.kBahan[k]} botol</div></div>`).join('')}
+      ${kategori.map(k=>`<div class="summary-card"><div class="lbl">${k}</div><div class="val">${base.kBahan[k]||0} botol</div></div>`).join('')}
     </div>` : '') + `<div class="summary-total"><div class="lbl">Total Pemakaian Bahan</div><div class="val">${base.totalBahan} botol</div></div>`;
   } else if(laporanTab==='pengeluaran'){
     wrap.innerHTML=`<div class="summary-total"><div class="lbl">Total Pengeluaran</div><div class="val">${fmtRp(base.pengeluaran)}</div></div>`;
@@ -384,7 +384,7 @@ function rowValFor(t,d){
   if(t==='pendapatan') return {main:d.motor+" motor", val:fmtRp(d.pendapatan)};
   if(t==='bahan'){
     const kategori=daftarKategoriBahan(d.kBahan);
-    const breakdown=kategori.map(k=>k+" "+d.kBahan[k]).join(' · ');
+    const breakdown=kategori.map(k=>k+" "+(d.kBahan[k]||0)).join(' · ');
     return {main:breakdown, val:d.totalBahan+" botol"};
   }
   if(t==='pengeluaran') return {main:"", val:fmtRp(d.pengeluaran)};
