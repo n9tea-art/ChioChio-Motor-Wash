@@ -309,7 +309,7 @@ function weekAggDariHari(hari, lo, hi){
 }
 
 function tabLabel(t){return {pendapatan:"Pendapatan",bahan:"Penggunaan Bahan",pengeluaran:"Pengeluaran",pemasukan:"Pemasukan (otomatis)"}[t];}
-function daftarKategoriBahan(kBahan){ return Object.keys(kBahan).filter(k=>kBahan[k]>0); }
+function daftarKategoriBahan(kBahan){ return KATEGORI_BAHAN; }
 
 // ====================================================================
 // RENDER UTAMA
