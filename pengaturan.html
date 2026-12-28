@@ -6,6 +6,7 @@
 <title>Pengaturan | ChioChio Motor Wash</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
 <style>
 :root{
   --navy:#0A4174; --navy-d:#073355;
@@ -41,6 +42,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .list-row:last-child{border-bottom:none;}
 .row-icon{width:34px;height:34px;border-radius:10px;background:#EAF1F8;color:var(--navy);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .row-icon svg{width:17px;height:17px;}
+.row-icon .ms-icon{font-family:'Material Symbols Outlined';font-size:19px;line-height:1;}
 .row-icon.red{background:var(--badge-red,#FBE4DE);color:var(--red);}
 .row-main{flex:1;}
 .row-main .t{font-size:12.5px;font-weight:600;}
@@ -123,10 +125,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div class="group-title">Master Data</div>
     <div class="list-card">
       <div class="list-row" onclick="openDrill('masterKendaraan')">
-        <div class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 17H3v-5l2-5h9l4 5h1a2 2 0 0 1 2 2v3h-2"/></svg></div>
-        <div class="row-main"><div class="t">Jenis Kendaraan & Tarif</div><div class="s">Harian Rp30.000 · Trail Rp50.000</div></div>
-        <span class="row-chev">›</span>
-      </div>
+  <div class="row-icon"><span class="ms-icon">two_wheeler</span></div>
+  <div class="row-main"><div class="t">Jenis Kendaraan & Tarif</div><div class="s">Harian Rp30.000 · Trail Rp50.000</div></div>
+  <span class="row-chev">›</span>
+</div>
       <div class="list-row" onclick="openDrill('masterBahan')">
         <div class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2h8l1 4H7z"/><path d="M6 6h12l1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/></svg></div>
         <div class="row-main"><div class="t">Daftar Bahan</div><div class="s">Obat, Sampo, Kit Body, Kit Ban</div></div>
