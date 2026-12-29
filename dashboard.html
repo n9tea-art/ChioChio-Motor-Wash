@@ -197,9 +197,6 @@ h1 { margin: 0; color: #26334C; font: 800 clamp(23px,2vw,29px) Manrope,sans-seri
 .act-table td.amt:not(.out){color:#35AD87;}
 .act-table td.desc{color:#8B95AA;}
 
-/* ===== Bottom nav (mobile only) ===== */
-.bottom-nav { display: none; }
-
 /* ===== Mobile hero + tabs (GoPay-style, mobile only) ===== */
 .m-hero, .m-tabs { display: none; }
 .m-hero {
@@ -293,26 +290,6 @@ h1 { margin: 0; color: #26334C; font: 800 clamp(23px,2vw,29px) Manrope,sans-seri
   .activity-row strong { font-size: 13.5px; }
   .activity-row small { font-size: 12.5px; font-weight: 600; }
   .activity-amount { font-size: 12.5px; }
-  /* Bottom nav: versi flat capsule (ikon+label sejajar, selalu terlihat, tanpa lingkaran melayang) */
-  .bottom-nav {
-    display: grid; grid-template-columns: repeat(4,1fr); align-items: center;
-    position: fixed; z-index: 30; bottom: 14px; left: 16px; right: 16px;
-    max-width: 600px; margin: 0 auto; height: 80px;
-    background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 30px;
-    box-shadow: 0 12px 28px rgba(10,65,116,.12);
-  }
-  .nav-notch { display: none; }
-  .nav-item {
-    position: relative; z-index: 1; height: 100%; border: none; background: transparent;
-    color: #7C8A9A; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 5px; cursor: pointer; -webkit-tap-highlight-color: transparent;
-  }
-  .nav-icon { width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; transition: transform .2s ease; }
-  .nav-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
-  .nav-label { font-size: 10px; font-weight: 700; opacity: 1; white-space: nowrap; letter-spacing: .2px; }
-  .nav-item.active { color: #F58B1F; }
-  .nav-item.active .nav-icon svg { stroke: #F58B1F; }
-  .nav-item:active .nav-icon { scale: .92; }
 
   /* GoPay-style: hero + tab tampil, panel lama disembunyikan kecuali tab aktif */
   .m-hero, .m-tabs { display: flex; }
@@ -512,46 +489,12 @@ h1 { margin: 0; color: #26334C; font: 800 clamp(23px,2vw,29px) Manrope,sans-seri
   </main>
 </div>
 
-<!-- Bottom nav khusus tampilan HP (tersembunyi otomatis di PC) -->
-<nav class="bottom-nav" id="bottomNav">
-  <div class="nav-notch" id="navNotch"></div>
-
-  <a class="nav-item active" href="https://claude.ai/artifact/EHfvEdVmtfKk7XHVTKABqy" data-name="Dashboard">
-    <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg></span>
-    <span class="nav-label">HOME</span>
-  </a>
-
-  <a class="nav-item" href="https://claude.ai/artifact/EAwjvon2XP46PsmtzxaKcs" data-name="Laporan">
-    <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 19V10"/><path d="M12 19V5"/><path d="M20 19v-7"/></svg></span>
-    <span class="nav-label">LAPORAN</span>
-  </a>
-
-  <a class="nav-item" href="https://claude.ai/artifact/KAhyHrKeaZYr85S5aL9cQ4" data-name="Dana">
-    <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg></span>
-    <span class="nav-label">DANA</span>
-  </a>
-
-  <a class="nav-item" href="https://claude.ai/artifact/8P7Tgoosyqe6yaKmB7cmTf" data-name="Pengaturan">
-    <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
-    <span class="nav-label">PENGATURAN</span>
-  </a>
-</nav>
+<div id="bottom-nav-container"></div>
 <script>
-  (function(){
-    var nav = document.getElementById('bottomNav');
-    var notch = document.getElementById('navNotch');
-    var navItems = nav.querySelectorAll('.nav-item');
-    function activateNav(index){
-      navItems.forEach(function(item,i){ item.classList.toggle('active', i===index); });
-      notch.style.left = (index*25) + '%';
-    }
-    navItems.forEach(function(item,index){
-      item.addEventListener('click', function(){ activateNav(index); });
-    });
-    activateNav(0);
-  })();
+fetch('navi.html').then(r => r.text()).then(html => {
+  document.getElementById('bottom-nav-container').innerHTML = html;
+});
 </script>
-
 <script>
 // Pengaman paling awal: pastikan hero card & kartu ringkasan SELALU tampil,
 // walau ada error di bagian lain script (chart dsb) di bawah ini.
