@@ -1,0 +1,45 @@
+<!-- ======================================================
+     navi.html — Bottom Navigation Terpusat ChioChio Motor Wash
+     Di-load otomatis via fetch() oleh: dashboard.html, laporan.html,
+     dana.html, pengaturan.html. Jangan dicopy manual ke file lain —
+     cukup edit file ini kalau mau ubah nav.
+====================================================== -->
+<style>
+.bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);align-items:center;position:fixed;z-index:30;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:16px;right:16px;max-width:398px;margin:0 auto;height:80px;background:#FFFFFF;border:1px solid #E6EAF0;border-radius:30px;box-shadow:0 12px 28px rgba(10,65,116,.12);}
+.nav-item{height:100%;border:none;background:transparent;color:#64748B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;-webkit-tap-highlight-color:transparent;text-decoration:none;}
+.nav-icon{width:26px;height:26px;display:flex;align-items:center;justify-content:center;}
+.nav-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;}
+.nav-label{font-size:10px;font-weight:700;white-space:nowrap;letter-spacing:.2px;}
+.nav-item.active{color:#F58B1F;}
+.nav-item:active .nav-icon{scale:.92;}
+</style>
+
+<nav class="bottom-nav" id="bottomNav">
+  <a class="nav-item" href="dashboard.html" data-page="dashboard.html">
+    <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg></span>
+    <span class="nav-label">HOME</span>
+  </a>
+  <a class="nav-item" href="laporan.html" data-page="laporan.html">
+    <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 19V10"/><path d="M12 19V5"/><path d="M20 19v-7"/></svg></span>
+    <span class="nav-label">LAPORAN</span>
+  </a>
+  <a class="nav-item" href="dana.html" data-page="dana.html">
+    <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg></span>
+    <span class="nav-label">DANA</span>
+  </a>
+  <a class="nav-item" href="pengaturan.html" data-page="pengaturan.html">
+    <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+    <span class="nav-label">PENGATURAN</span>
+  </a>
+</nav>
+
+<script>
+(function(){
+  var current = window.location.pathname.split('/').pop() || 'dashboard.html';
+  document.querySelectorAll('#bottomNav .nav-item').forEach(function(item){
+    if(item.getAttribute('data-page') === current){
+      item.classList.add('active');
+    }
+  });
+})();
+</script>
